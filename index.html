@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscription — Grande Retraite des Jeunes | CMP</title>
+  <meta name="description" content="Formulaire d'inscription officiel pour la Grande Retraite des Jeunes du Centre Missionnaire Philadelphie.">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Flatpickr -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/fr.js"></script>
+
+  <!-- Cropper.js -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+
+  <!-- html2canvas -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+
+  <!-- CSS Modules -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/stepper.css">
+  <link rel="stylesheet" href="css/form.css">
+  <link rel="stylesheet" href="css/datepicker.css">
+  <link rel="stylesheet" href="css/uploads.css">
+  <link rel="stylesheet" href="css/payment.css">
+  <link rel="stylesheet" href="css/recap.css">
+  <link rel="stylesheet" href="css/badge.css">
+  <link rel="stylesheet" href="css/buttons.css">
+  <link rel="stylesheet" href="css/utilities.css">
+</head>
+<body>
+
+  <!-- ═════════════════ HERO HEADER ═════════════════ -->
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="bi bi-calendar-event"></i>
+        Jeunesse CMP — Gombe
+      </div>
+      <h1>Grande Retraite <span>des Jeunes</span></h1>
+      <p class="hero-sub">
+        <strong>Centre Missionnaire Philadelphie</strong> · Département de la Jeunesse
+      </p>
+      <div class="hero-divider"></div>
+    </div>
+  </header>
+
+  <!-- ═════════════════ MOBILE STEPPER ═════════════════ -->
+  <div class="stepper-mobile" id="stepperMobile">
+    <div class="stepper-mobile-top">
+      <span class="stepper-mobile-label" id="mobileStepLabel">Identité du participant</span>
+      <span class="stepper-mobile-count" id="mobileStepCount">Étape 1/6</span>
+    </div>
+    <div class="stepper-mobile-bar">
+      <div class="stepper-mobile-progress" id="mobileProgress" style="width: 16.66%"></div>
+    </div>
+    <div class="stepper-mobile-dots" id="mobileDots">
+      <div class="stepper-dot active"></div>
+      <div class="stepper-dot"></div>
+      <div class="stepper-dot"></div>
+      <div class="stepper-dot"></div>
+      <div class="stepper-dot"></div>
+      <div class="stepper-dot"></div>
+    </div>
+  </div>
+
+  <!-- ═════════════════ APP LAYOUT ═════════════════ -->
+  <div class="app-layout">
+
+    <!-- ═════════ DESKTOP STEPPER SIDEBAR ═════════ -->
+    <aside class="stepper-sidebar">
+      <ul class="stepper-list" id="stepperList">
+        <li class="stepper-item active" data-step="0">
+          <div class="stepper-circle">1</div>
+          <div class="stepper-info">
+            <div class="stepper-label">Identité</div>
+            <div class="stepper-sublabel">Vos informations personnelles</div>
+          </div>
+        </li>
+        <li class="stepper-item" data-step="1">
+          <div class="stepper-circle">2</div>
+          <div class="stepper-info">
+            <div class="stepper-label">Coordonnées</div>
+            <div class="stepper-sublabel">Téléphone, email, adresse</div>
+          </div>
+        </li>
+        <li class="stepper-item" data-step="2">
+          <div class="stepper-circle">3</div>
+          <div class="stepper-info">
+            <div class="stepper-label">Participation</div>
+            <div class="stepper-sublabel">Détails de votre séjour</div>
+          </div>
+        </li>
+        <li class="stepper-item" data-step="3">
+          <div class="stepper-circle">4</div>
+          <div class="stepper-info">
+            <div class="stepper-label">Paiement</div>
+            <div class="stepper-sublabel">Justificatif de paiement</div>
+          </div>
+        </li>
+        <li class="stepper-item" data-step="4">
+          <div class="stepper-circle">5</div>
+          <div class="stepper-info">
+            <div class="stepper-label">Récapitulatif</div>
+            <div class="stepper-sublabel">Vérification et confirmation</div>
+          </div>
+        </li>
+        <li class="stepper-item" data-step="5">
+          <div class="stepper-circle">6</div>
+          <div class="stepper-info">
+            <div class="stepper-label">Badge</div>
+            <div class="stepper-sublabel">Votre badge participant</div>
+          </div>
+        </li>
+      </ul>
+    </aside>
+
+    <!-- ═════════ CONTENT AREA ═════════ -->
+    <main class="content-area">
+
+      <!-- ═══ ÉTAPE 1 : IDENTITÉ ═══ -->
+      <section class="step active" id="step-0">
+        <div class="step-header">
+          <div class="step-icon"><i class="bi bi-person"></i></div>
+          <h2 class="step-title">Identité du participant</h2>
+          <p class="step-description">Renseignez vos informations personnelles pour créer votre profil.</p>
+        </div>
+
+        <div class="fields-grid">
+          <div class="field">
+            <label class="field-label" for="nom">Nom <span class="required">*</span></label>
+            <input type="text" id="nom" class="field-input" placeholder="Ex: Kabongo" data-required>
+            <span class="field-error"><i class="bi bi-exclamation-circle"></i> Ce champ est requis</span>
+          </div>
+          <div class="field">
+            <label class="field-label" for="postnom">Post-nom <span class="required">*</span></label>
+            <input type="text" id="postnom" class="field-input" placeholder="Ex: Mukendi" data-required>
+            <span class="field-error"><i class="bi bi-exclamation-circle"></i> Ce champ est requis</span>
+          </div>
+          <div class="field">
+            <label class="field-label" for="prenom">Prénom <span class="required">*</span></label>
+            <input type="text" id="prenom" class="field-input" placeholder="Ex: Jean-Marc" data-required>
+            <span class="field-error"><i class="bi bi-exclamation-circle"></i> Ce champ est requis</span>
+          </div>
+          <div class="field">
+            <label class="field-label" for="sexe">Sexe <span class="required">*</span></label>
+            <select id="sexe" class="field-input" data-required>
+              <option value="">Sélectionnez...</option>
+              <option value="M">Masculin</option>
+              <option value="F">Féminin</option>
+            </select>
+            <span class="field-error"><i class="bi bi-exclamation-circle"></i> Veuillez sélectionner</span>
+          </div>
+          <div class="field">
+            <label class="field-label" for="dateNaissance">Date de naissance <span class="required">*</span></label>
+            <input type="text" id="dateNaissance" class="field-input" data-required placeholder="Sélectionnez votre date" readonly>
+            <span class="field-error"><i class="bi bi-exclamation-circle"></i> Ce champ est requis</span>
+            <span class="field-hint" id="ageDisplay"></span>
+          </div>
+          <div class="field">
+            <label class="field-label" for="role">Rôle <span class="required">*</span></label>
+            <select id="role" class="field-input" data-required>
+              <option value="">Sélectionnez votre rôle...</option>
+              <option value="Participant">Participant</option>
+              <option value="Ouvrier">Ouvrier de la jeunesse</option>
+            </select>
+            <span class="field-error"><i class="bi bi-exclamation-circle"></i> Veuillez sélectionner</span>
+          </div>
+          <div class="field full hidden" id="roleAutreField">
+            <label class="field-label" for="roleAutre">Précisez votre rôle <span class="required">*</span></label>
+            <input type="text" id="roleAutre" class="field-input" placeholder="Décrivez votre rôle">
+            <span class="field-error"><i class="bi bi-exclamation-circle"></i> Ce champ est requis</span>
+          </div>
+          <div class="field full">
+            <label class="field-label">Photo de profil <span class="optional">(facultatif)</span></label>
+            <div class="photo-upload-zone" id="photoZone">
+              <div class="photo-preview-circle" id="photoCircle">
+                <i class="bi bi-camera" id="photoPlaceholder"></i>
+                <img id="photoPreview" src="" alt="Aperçu photo" style="display:none;">
+              </div>
+              <div class="photo-upload-text">
+                <strong>Ajouter une photo</strong>
+                <span>JPG, PNG, WEBP · Recadrage carré + compression automatique</span>
+              </div>
+              <button type="button" class="photo-remove-btn hidden" id="photoRemoveBtn">
+                <i class="bi bi-x-circle"></i> Retirer
+              </button>
+            </div>
+            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" style="display:none;">
+            <div id="photoCompressStatus"></div>
+            <span class="field-hint">Votre photo apparaîtra sur votre badge participant.</span>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <div class="btn-spacer"></div>
+          <button type="button" class="btn btn-next" onclick="nextStep()">
+            Continuer <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ═══ ÉTAPE 2 : COORDONNÉES ═══ -->
+      <section class="step" id="step-1">
+        <div class="step-header">
+          <div class="step-icon"><i class="bi bi-telephone"></i></div>
+          <h2 class="step-title">Vos coordonnées</h2>
+          <p class="step-description">Comment pouvons-nous vous joindre ?</p>
+        </div>
+
+        <div class="fields-grid">
+          <div class="field full">
+            <label class="field-label" for="telephone">Téléphone principal (WhatsApp) <span class="required">*</span></label>
+            <div class="phone-row">
+              <select id="indicatif" class="field-input">
+                <option value="+243">🇨🇩 +243</option>
+                <option value="+33">🇫🇷 +33</option>
+                <option value="+32">🇧🇪 +32</option>
+                <option value="+1">🇺🇸 +1</option>
+                <option value="+44">🇬🇧 +44</option>
+                <option value="+242">🇨🇬 +242</option>
+              </select>
+              <input type="tel" id="telephone" class="field-input" placeholder="Ex: 891 234 567" data-required>
+            </div>
+            <span class="field-error"><i class="bi bi-exclamation-circle"></i> Un numéro de téléphone valide est requis</span>
+            <span class="field-hint"><i class="bi bi-whatsapp"></i> Votre billet sera envoyé via WhatsApp</span>
+          </div>
+          <div class="field">
+            <label class="field-label" for="telUrgence">Téléphone d'urgence <span class="optional">(facultatif)</span></label>
+            <input type="tel" id="telUrgence" class="field-input" placeholder="Numéro alternatif">
+          </div>
+          <div class="field">
+            <label class="field-label" for="email">Email <span class="required">*</span></label>
+            <input type="email" id="email" class="field-input" placeholder="exemple@domaine.com" data-required>
+            <span class="field-error"><i class="bi bi-exclamation-circle"></i> Adresse email invalide</span>
+          </div>
+          <div class="field full">
+            <label class="field-label" for="adresse">Adresse <span class="optional">(facultatif)</span></label>
+            <input type="text" id="adresse" class="field-input" placeholder="Numéro et rue">
+          </div>
+          <div class="field">
+            <label class="field-label" for="commune">Commune <span class="optional">(facultatif)</span></label>
+            <input type="text" id="commune" class="field-input" placeholder="Ex: Gombe">
+          </div>
+          <div class="field">
+            <label class="field-label" for="ville">Ville <span class="required">*</span></label>
+            <input type="text" id="ville" class="field-input" placeholder="Ex: Kinshasa" data-required>
+            <span class="field-error"><i class="bi bi-exclamation-circle"></i> Ce champ est requis</span>
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-prev" onclick="prevStep()">
+            <i class="bi bi-arrow-left"></i> Précédent
+          </button>
+          <button type="button" class="btn btn-next" onclick="nextStep()">
+            Continuer <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ═══ ÉTAPE 3 : PARTICIPATION ═══ -->
+      <section class="step" id="step-2">
+        <div class="step-header">
+          <div class="step-icon"><i class="bi bi-building"></i></div>
+          <h2 class="step-title">Informations de participation</h2>
+          <p class="step-description">Aidez-nous à mieux organiser votre séjour lors de la retraite.</p>
+        </div>
+
+        <div class="fields-grid participation-grid">
+          <div class="field">
+            <label class="field-label" for="eglise">Église / Assemblée <span class="required">*</span></label>
+            <input type="text" id="eglise" class="field-input" placeholder="Ex: CMP Gombe" data-required>
+            <span class="field-error"><i class="bi bi-exclamation-circle"></i> Ce champ est requis</span>
+          </div>
+          <div class="field">
+            <label class="field-label" for="departement">Département<span class="optional">(facultatif)</span></label>
+            <input type="text" id="departement" class="field-input" placeholder="Ex: Cellule Amour">
+            <label class="field-checkbox-label participation-checkbox-label" for="noDepartement">
+              <input type="checkbox" id="noDepartement" class="field-checkbox">
+              <span>Je ne fais partie d'aucun département</span>
+            </label>
+          </div>
+          <div class="field participation-hebergement-field">
+            <label class="field-label">Hébergement <span class="optional">(facultatif)</span></label>
+            <div class="participation-inline-options" role="radiogroup" aria-label="Hébergement">
+              <label class="participation-inline-option" for="hebergementOui">
+                <input type="radio" id="hebergementOui" name="hebergement" value="Oui">
+                <span>Oui</span>
+              </label>
+              <label class="participation-inline-option" for="hebergementNon">
+                <input type="radio" id="hebergementNon" name="hebergement" value="Non">
+                <span>Non</span>
+              </label>
+            </div>
+          </div>
+          <div class="field full">
+            <label class="field-label" for="observations">Observations / Besoins particuliers <span class="optional">(facultatif)</span></label>
+            <textarea id="observations" class="field-input participation-observations" rows="3" placeholder="Allergies alimentaires, besoins médicaux, ou toute information utile..."></textarea>
+          </div>
+        </div>
+
+        <div class="info-box info mt-2">
+          <i class="bi bi-info-circle"></i>
+          <span>Les détails d'hébergement pourront être modifiés ultérieurement selon les disponibilités.</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-prev" onclick="prevStep()">
+            <i class="bi bi-arrow-left"></i> Précédent
+          </button>
+          <button type="button" class="btn btn-next" onclick="nextStep()">
+            Continuer <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ═══ ÉTAPE 4 : PAIEMENT ═══ -->
+      <section class="step" id="step-3">
+        <div class="step-header">
+          <div class="step-icon"><i class="bi bi-credit-card"></i></div>
+          <h2 class="step-title">Paiement & justificatif</h2>
+          <p class="step-description">Effectuez votre paiement puis téléversez la preuve.</p>
+        </div>
+
+        <div class="text-center mb-3">
+          <div class="payment-amount">
+            <i class="bi bi-tag"></i>
+            Frais d'inscription : 25 000 FC
+          </div>
+        </div>
+
+        <h3 style="font-size:0.92rem; font-weight:600; margin-bottom:0.8rem; color:var(--text-secondary);">
+          <i class="bi bi-wallet2"></i> Méthodes de paiement acceptées
+        </h3>
+        <div class="payment-methods">
+          <div class="payment-card">
+            <div class="payment-card-icon mpesa"><i class="bi bi-phone"></i></div>
+            <div class="payment-card-name">M-Pesa</div>
+            <div class="payment-card-number">0810 000 0000</div>
+          </div>
+          <div class="payment-card">
+            <div class="payment-card-icon airtel"><i class="bi bi-phone"></i></div>
+            <div class="payment-card-name">Airtel Money</div>
+            <div class="payment-card-number">0990 000 0000</div>
+          </div>
+          <div class="payment-card">
+            <div class="payment-card-icon bank"><i class="bi bi-bank"></i></div>
+            <div class="payment-card-name">Virement bancaire</div>
+            <div class="payment-card-number">Contactez-nous</div>
+          </div>
+        </div>
+
+        <div class="info-box warning mb-3">
+          <i class="bi bi-shield-check"></i>
+          <span>Après envoi de la preuve, notre équipe validera votre paiement. Vous recevrez ensuite votre billet officiel par WhatsApp ou email.</span>
+        </div>
+
+        <div class="field full">
+          <label class="field-label">Preuve de paiement <span class="required">*</span></label>
+          <div class="file-drop-zone" id="proofDropZone">
+            <div class="file-drop-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+            <div class="file-drop-text">
+              Glissez votre fichier ici ou <strong>parcourir</strong>
+            </div>
+            <div class="file-drop-hint">Capture d'écran M-Pesa, reçu bancaire · JPG, PNG, PDF · Max 5 Mo</div>
+          </div>
+          <input type="file" id="proofInput" accept="image/*,.pdf" style="display:none;" data-required>
+          <span class="field-error" id="proofError"><i class="bi bi-exclamation-circle"></i> La preuve de paiement est requise</span>
+          <div class="file-preview" id="proofPreview">
+            <div class="file-preview-name" id="proofFileName">
+              <i class="bi bi-file-earmark"></i>
+              <span></span>
+              <button type="button" class="photo-remove-btn" id="proofRemoveBtn" style="margin-left:auto;">
+                <i class="bi bi-x"></i>
+              </button>
+            </div>
+            <img id="proofImage" src="" alt="Aperçu preuve" style="display:none; margin-top:0.5rem;">
+          </div>
+        </div>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-prev" onclick="prevStep()">
+            <i class="bi bi-arrow-left"></i> Précédent
+          </button>
+          <button type="button" class="btn btn-next" onclick="nextStep()">
+            Continuer <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ═══ ÉTAPE 5 : RÉCAPITULATIF ═══ -->
+      <section class="step" id="step-4">
+        <div class="step-header">
+          <div class="step-icon"><i class="bi bi-clipboard-check"></i></div>
+          <h2 class="step-title">Récapitulatif de votre inscription</h2>
+          <p class="step-description">Vérifiez vos informations avant de valider définitivement.</p>
+        </div>
+
+        <div id="recapContent"></div>
+
+        <div class="recap-confirm-box" id="confirmBox">
+          <label>
+            <input type="checkbox" id="confirmCheck">
+            <span>Je confirme que les informations ci-dessus sont exactes et je souhaite finaliser mon inscription à la Grande Retraite des Jeunes du CMP.</span>
+          </label>
+        </div>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-prev" onclick="prevStep()">
+            <i class="bi bi-arrow-left"></i> Précédent
+          </button>
+          <button type="button" class="btn btn-submit" id="submitBtn" disabled onclick="submitForm()">
+            <i class="bi bi-check-circle"></i> Valider mon inscription
+          </button>
+        </div>
+      </section>
+
+      <!-- ═══ ÉTAPE 6 : BADGE ═══ -->
+      <section class="step" id="step-5">
+        <div class="step-header text-center">
+          <div class="success-checkmark">
+            <i class="bi bi-check-lg"></i>
+          </div>
+          <h2 class="step-title">Inscription enregistrée !</h2>
+          <p class="step-description">Votre dossier a été transmis avec succès. Voici un aperçu de votre badge participant.</p>
+        </div>
+
+        <div class="badge-container">
+          <p style="font-size:0.82rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1.5px; font-weight:500; margin-bottom:1rem;">
+            Aperçu de votre badge
+          </p>
+          <div class="badge-scene">
+            <div class="badge-card" id="badgeCard">
+              <div class="badge-header">
+                <div class="badge-event-label">Jeunesse CMP · 2026</div>
+                <div class="badge-event-title">Grande Retraite des Jeunes</div>
+                <div class="badge-event-sub">Centre Missionnaire Philadelphie · Gombe</div>
+              </div>
+              <div class="badge-accent-line"></div>
+              <div class="badge-body">
+                <div class="badge-photo-frame" id="badgePhotoFrame">
+                  <i class="bi bi-person-fill"></i>
+                  <img id="badgePhoto" src="" alt="" style="display:none;">
+                </div>
+                <div class="badge-name" id="badgeName">—</div>
+                <div class="badge-role-pill" id="badgeRole">PARTICIPANT</div>
+                <div class="badge-details">
+                  <div class="badge-detail-item">
+                    <div class="badge-detail-label">Église</div>
+                    <div class="badge-detail-value" id="badgeEglise">—</div>
+                  </div>
+                  <div class="badge-detail-item">
+                    <div class="badge-detail-label">Hébergement</div>
+                    <div class="badge-detail-value" id="badgeHebergement">—</div>
+                  </div>
+                  <div class="badge-detail-item">
+                    <div class="badge-detail-label">Atelier</div>
+                    <div class="badge-detail-value" id="badgeAtelier">—</div>
+                  </div>
+                  <div class="badge-detail-item">
+                    <div class="badge-detail-label">Ville</div>
+                    <div class="badge-detail-value" id="badgeVille">—</div>
+                  </div>
+                </div>
+                <div class="badge-qr-area">
+                  <div class="badge-qr-placeholder">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="5" y="5" width="25" height="25" fill="#1A1018" rx="3"/>
+                      <rect x="10" y="10" width="15" height="15" fill="none" stroke="#1A1018" stroke-width="3" rx="2"/>
+                      <rect x="70" y="5" width="25" height="25" fill="#1A1018" rx="3"/>
+                      <rect x="75" y="10" width="15" height="15" fill="none" stroke="#1A1018" stroke-width="3" rx="2"/>
+                      <rect x="5" y="70" width="25" height="25" fill="#1A1018" rx="3"/>
+                      <rect x="10" y="75" width="15" height="15" fill="none" stroke="#1A1018" stroke-width="3" rx="2"/>
+                      <rect x="38" y="5" width="8" height="8" fill="#1A1018" rx="1"/>
+                      <rect x="50" y="5" width="8" height="8" fill="#1A1018" rx="1"/>
+                      <rect x="38" y="18" width="8" height="8" fill="#1A1018" rx="1"/>
+                      <rect x="5" y="38" width="8" height="8" fill="#1A1018" rx="1"/>
+                      <rect x="18" y="38" width="8" height="8" fill="#1A1018" rx="1"/>
+                      <rect x="38" y="38" width="8" height="8" fill="#D4772C" rx="1"/>
+                      <rect x="50" y="38" width="8" height="8" fill="#1A1018" rx="1"/>
+                      <rect x="50" y="50" width="8" height="8" fill="#1A1018" rx="1"/>
+                      <rect x="62" y="38" width="8" height="8" fill="#1A1018" rx="1"/>
+                      <rect x="85" y="38" width="8" height="8" fill="#1A1018" rx="1"/>
+                      <rect x="38" y="50" width="8" height="8" fill="#1A1018" rx="1"/>
+                      <rect x="62" y="50" width="8" height="8" fill="#1A1018" rx="1"/>
+                      <rect x="50" y="62" width="8" height="8" fill="#1A1018" rx="1"/>
+                      <rect x="62" y="70" width="8" height="8" fill="#1A1018" rx="1"/>
+                      <rect x="75" y="62" width="8" height="8" fill="#1A1018" rx="1"/>
+                      <rect x="85" y="70" width="8" height="8" fill="#1A1018" rx="1"/>
+                      <rect x="85" y="85" width="8" height="8" fill="#1A1018" rx="1"/>
+                      <rect x="70" y="85" width="8" height="8" fill="#1A1018" rx="1"/>
+                    </svg>
+                  </div>
+                  <div class="badge-qr-text">Scanner pour vérifier</div>
+                </div>
+              </div>
+              <div class="badge-footer">
+                <div class="badge-footer-text">Centre Missionnaire Philadelphie · Département de la Jeunesse</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="badge-actions">
+            <button type="button" class="btn btn-download" id="downloadBadgeBtn" onclick="downloadBadge()">
+              <i class="bi bi-download"></i> Télécharger l'aperçu
+            </button>
+            <button type="button" class="btn btn-outline" onclick="location.reload()">
+              <i class="bi bi-arrow-counterclockwise"></i> Nouvelle inscription
+            </button>
+          </div>
+
+          <div class="info-box success mt-3" style="max-width:500px;">
+            <i class="bi bi-info-circle"></i>
+            <span>Le badge officiel avec QR code fonctionnel vous sera envoyé après validation de votre paiement.</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="photo-crop-modal hidden" id="photoCropModal" aria-hidden="true">
+    <div class="photo-crop-backdrop" id="photoCropBackdrop"></div>
+    <div class="photo-crop-dialog" role="dialog" aria-modal="true" aria-labelledby="photoCropTitle">
+      <div class="photo-crop-header">
+        <h3 id="photoCropTitle">Recadrer la photo</h3>
+        <button type="button" class="photo-crop-close" id="photoCropClose" aria-label="Fermer">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="photo-crop-body">
+        <img id="photoCropImage" alt="Image a recadrer">
+      </div>
+      <div class="photo-crop-controls">
+        <label for="photoCropZoom">Zoom</label>
+        <input type="range" id="photoCropZoom" min="0" max="100" value="0">
+      </div>
+      <div class="photo-crop-actions">
+        <button type="button" class="btn btn-outline" id="photoCropCancel">Annuler</button>
+        <button type="button" class="btn btn-next" id="photoCropApply">
+          Appliquer le recadrage <i class="bi bi-check2"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Modules -->
+  <script src="js/state.js"></script>
+  <script src="js/stepper.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/datepicker.js"></script>
+  <script src="js/uploads.js"></script>
+  <script src="js/recap.js"></script>
+  <script src="js/badge.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

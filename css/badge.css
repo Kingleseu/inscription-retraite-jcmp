@@ -1,0 +1,159 @@
+/* ═══════════════════════════════════════════
+   BADGE
+═══════════════════════════════════════════ */
+.badge-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.badge-scene {
+  perspective: 1000px;
+  margin-bottom: 2rem;
+}
+.badge-card {
+  width: 340px;
+  background: linear-gradient(160deg, #1A1018 0%, #2A1E2E 50%, #1A1018 100%);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 16px 60px rgba(26,16,24,0.3), 0 4px 16px rgba(0,0,0,0.2);
+  position: relative;
+  color: #fff;
+}
+.badge-header {
+  padding: 1.5rem 1.5rem 1rem;
+  text-align: center;
+  position: relative;
+  background: linear-gradient(135deg, rgba(212,119,44,0.15), rgba(201,151,62,0.1));
+}
+.badge-event-label {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 0.3rem;
+}
+.badge-event-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.2rem;
+}
+.badge-event-sub {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.55);
+  font-weight: 300;
+}
+.badge-accent-line {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--primary), var(--gold), transparent);
+}
+.badge-body {
+  padding: 1.5rem;
+  text-align: center;
+}
+.badge-photo-frame {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  border: 3px solid var(--gold);
+  overflow: hidden;
+  background: var(--dark-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(201,151,62,0.3);
+}
+.badge-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.badge-photo-frame i { font-size: 2.5rem; color: rgba(255,255,255,0.2); }
+.badge-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.3px;
+}
+.badge-role-pill {
+  display: inline-block;
+  padding: 4px 18px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--primary), var(--gold));
+  color: #fff;
+  margin-bottom: 1rem;
+}
+.badge-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  text-align: left;
+  padding: 0.8rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+.badge-detail-item { font-size: 0.7rem; }
+.badge-detail-label { color: rgba(255,255,255,0.4); font-weight: 400; }
+.badge-detail-value { color: #fff; font-weight: 500; }
+.badge-qr-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+.badge-qr-placeholder {
+  width: 80px;
+  height: 80px;
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+}
+.badge-qr-placeholder svg { width: 100%; height: 100%; }
+.badge-qr-text { font-size: 0.6rem; color: rgba(255,255,255,0.35); letter-spacing: 1px; text-transform: uppercase; }
+.badge-footer {
+  padding: 0.8rem 1.5rem;
+  text-align: center;
+  background: rgba(255,255,255,0.03);
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.badge-footer-text {
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.5px;
+}
+.badge-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ═══════════════════════════════════════════
+   SUCCESS ANIMATION
+═══════════════════════════════════════════ */
+.success-checkmark {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--success);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.2rem;
+  animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+.success-checkmark i { font-size: 2.2rem; color: #fff; }
+@keyframes scaleIn {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
